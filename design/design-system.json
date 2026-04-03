@@ -1,0 +1,935 @@
+{
+  "_readme": "This file is the single source of truth for the Creatify design system. Every value here is extracted directly from the live codebase (src/App.jsx + src/index.css). When building new features, follow every rule in this file exactly — do not invent new colors, radii, type sizes, or layout patterns that are not already present here.",
+  "meta": {
+    "app_name": "Creatify",
+    "description": "Creator analytics platform dashboard",
+    "tech_stack": {
+      "framework": "React 19 (functional components + hooks only)",
+      "bundler": "Vite 6",
+      "styling": "Tailwind CSS v4 — utility-first, CSS-first config via @theme in src/index.css",
+      "fonts": "Plus Jakarta Sans loaded from Google Fonts, declared as --font-sans in @theme",
+      "icons": "Inline SVG paths only — no icon library dependency",
+      "charts": "Custom SVG components (DonutChart, Sparkline) — no chart library"
+    },
+    "source_files": {
+      "styles": "src/index.css",
+      "components": "src/App.jsx",
+      "entry": "src/main.jsx",
+      "html": "index.html"
+    }
+  },
+  "tokens": {
+    "_note": "All tokens live in the @theme block in src/index.css. Tailwind maps --color-* to bg-*, text-*, border-*, etc. --shadow-* maps to shadow-*. --radius-* maps to rounded-*. --font-* maps to font-*.",
+    "colors": {
+      "canvas": {
+        "token": "--color-canvas",
+        "tailwind": "bg-canvas / text-canvas",
+        "hex": "#B8A79E",
+        "usage": "Page background. The warm taupe that all white cards float on. Used on the NavBar with /80 opacity + backdrop-blur."
+      },
+      "surface": {
+        "token": "--color-surface",
+        "tailwind": "bg-surface",
+        "hex": "#FFFFFF",
+        "usage": "Default card background. Used on every standard white card."
+      },
+      "cream": {
+        "token": "--color-cream",
+        "tailwind": "bg-cream",
+        "hex": "#FFF6EA",
+        "usage": "Mini stat tiles inside ProfileCard. Warm off-white tint for micro-surfaces and activity icon backgrounds."
+      },
+      "blush": {
+        "token": "--color-blush",
+        "tailwind": "bg-blush",
+        "hex": "#F9E2E9",
+        "usage": "Activity icon backgrounds for 'follow' type events."
+      },
+      "lavender": {
+        "token": "--color-lavender",
+        "tailwind": "bg-lavender",
+        "hex": "#EEE8FF",
+        "usage": "Activity icon backgrounds for 'revenue' type events."
+      },
+      "mint": {
+        "token": "--color-mint",
+        "tailwind": "bg-mint",
+        "hex": "#E8EFE6",
+        "usage": "Activity icon backgrounds for 'comment' type events."
+      },
+      "sage": {
+        "token": "--color-sage",
+        "tailwind": "bg-sage",
+        "hex": "#D8E6DE",
+        "usage": "Donut chart segment for 'Other' in AudienceCard. Soft end-of-scale filler color."
+      },
+      "peach": {
+        "token": "--color-peach",
+        "tailwind": "bg-peach",
+        "hex": "#FFD891",
+        "usage": "Reserved for premium/upgrade banners. Not yet used in a card but available."
+      },
+      "ink": {
+        "token": "--color-ink",
+        "tailwind": "text-ink / bg-ink",
+        "hex": "#111111",
+        "usage": "Primary text color for all headings, values, names, and bold copy. Also used as the black Follow button background."
+      },
+      "ink-soft": {
+        "token": "--color-ink-soft",
+        "tailwind": "text-ink-soft",
+        "hex": "#2A2A2A",
+        "usage": "SVG icon strokes in the NavBar icon buttons. Softer than pure black for icon fills."
+      },
+      "secondary": {
+        "token": "--color-secondary",
+        "tailwind": "text-secondary",
+        "hex": "#666666",
+        "usage": "Sub-copy, supporting descriptions, 'vs last month' labels, ghost button text. Body-level muted text."
+      },
+      "muted": {
+        "token": "--color-muted",
+        "tailwind": "text-muted",
+        "hex": "#8B8B8B",
+        "usage": "Eyebrow/label text (UPPERCASE tracking), timestamps, placeholder hints, chart sub-labels, stat tile labels."
+      },
+      "line": {
+        "token": "--color-line",
+        "tailwind": "border-line / divide-line",
+        "hex": "#ECE7E2",
+        "usage": "Dividers between feed rows (divide-y), card bottom borders (border-t), secondary button border. Warm — never cool gray."
+      },
+      "orange": {
+        "token": "--color-orange",
+        "tailwind": "bg-orange / text-orange",
+        "hex": "#FF6A00",
+        "usage": "THE primary brand accent. Used for: primary CTA buttons, logo background, notification dot, unread indicators, sparkline on positive stats, first donut segment, NEW badge background. Use sparingly — it must stay special."
+      },
+      "orange-deep": {
+        "token": "--color-orange-deep",
+        "tailwind": "bg-orange-deep",
+        "hex": "#F35D00",
+        "usage": "Hover state for orange buttons. Apply with hover:bg-[#F35D00]."
+      },
+      "teal": {
+        "token": "--color-teal",
+        "tailwind": "bg-teal / text-teal",
+        "hex": "#6BB8B1",
+        "usage": "Third donut segment in both chart cards. Secondary sparkline accent for Revenue stat. Gradient end in content thumbnail #2."
+      },
+      "pink": {
+        "token": "--color-pink",
+        "tailwind": "bg-pink / text-pink",
+        "hex": "#F7A8BD",
+        "usage": "Second donut segment in both chart cards. Gradient end in avatar, gradient end in thumbnail #1. Soft chart filler color."
+      },
+      "purple": {
+        "token": "--color-purple",
+        "tailwind": "bg-purple / text-purple",
+        "hex": "#6F42F5",
+        "usage": "PromoCard fill color and its CTA text color. Use only for high-attention upgrade/promo surfaces. Never for data."
+      },
+      "green": {
+        "token": "--color-green",
+        "tailwind": "text-green / bg-green",
+        "hex": "#60C488",
+        "usage": "Positive delta values in Delta component and sparklines. Online/active status dot in ProfileCard."
+      },
+      "red": {
+        "token": "--color-red",
+        "tailwind": "text-red / bg-red",
+        "hex": "#E36A6A",
+        "usage": "Negative delta values in Delta component and sparklines on declining stats."
+      }
+    },
+    "typography": {
+      "font_family": {
+        "token": "--font-sans",
+        "value": "'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+        "tailwind": "font-sans",
+        "note": "Applied globally on the root <div> via font-sans. Never add a different font family anywhere."
+      },
+      "font_smoothing": {
+        "css": "-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale",
+        "note": "Applied globally via the * selector in index.css. Do not remove."
+      },
+      "scale": {
+        "eyebrow": {
+          "size": "text-[11px]",
+          "weight": "font-semibold",
+          "color": "text-[#8B8B8B]",
+          "transform": "uppercase",
+          "spacing": "tracking-wide",
+          "usage": "Section labels above card titles. Example: 'REVENUE BREAKDOWN', 'AUDIENCE', 'TOTAL VIEWS'."
+        },
+        "timestamp": {
+          "size": "text-[10px]",
+          "weight": "font-normal (default)",
+          "color": "text-[#8B8B8B]",
+          "usage": "Activity feed timestamps. Badge content like '2 NEW'."
+        },
+        "badge": {
+          "size": "text-[10px]",
+          "weight": "font-bold",
+          "usage": "Inside pill badges (NEW badge, count chips)."
+        },
+        "meta": {
+          "size": "text-[11px]",
+          "weight": "font-medium or font-normal",
+          "color": "text-[#8B8B8B] or text-[#666666]",
+          "usage": "Sublabels, legend text, creator niche, vs-last-month captions, mini tile labels."
+        },
+        "body": {
+          "size": "text-[12px] or text-[13px]",
+          "weight": "font-normal or font-medium or font-semibold",
+          "color": "text-[#111111] or text-[#666666]",
+          "usage": "Button text, feed row titles, list item labels, chart legend values."
+        },
+        "card_subheader": {
+          "size": "text-[15px]",
+          "weight": "font-bold",
+          "color": "text-[#111111]",
+          "usage": "Creator name in ProfileCard. Brand name in NavBar."
+        },
+        "card_title": {
+          "size": "text-[16px]",
+          "weight": "font-bold",
+          "color": "text-[#111111]",
+          "usage": "Card section headings. Example: 'Recent activity', 'Top content'."
+        },
+        "card_title_lg": {
+          "size": "text-[18px] or text-[20px]",
+          "weight": "font-bold",
+          "color": "text-[#111111]",
+          "usage": "Larger card titles and key metric values with units. Example: '$8,240', 'Demographics'."
+        },
+        "stat_value": {
+          "size": "text-[28px]",
+          "weight": "font-bold",
+          "color": "text-[#111111]",
+          "leading": "leading-tight",
+          "usage": "Hero metric number in StatCard. The largest number on a plain card."
+        },
+        "page_heading": {
+          "size": "text-[22px]",
+          "weight": "font-bold",
+          "color": "text-[#111111]",
+          "usage": "Top-level greeting/page title. Only one per screen."
+        },
+        "page_subheading": {
+          "size": "text-[13px]",
+          "weight": "font-normal",
+          "color": "text-[#666666]",
+          "usage": "Subtitle directly under page_heading."
+        },
+        "donut_center_value": {
+          "size": "text-2xl (24px)",
+          "weight": "font-bold",
+          "color": "text-[#111111]",
+          "leading": "leading-none",
+          "usage": "Large value shown in the centre of DonutChart."
+        },
+        "donut_center_sublabel": {
+          "size": "text-[11px]",
+          "weight": "font-medium",
+          "color": "text-[#8B8B8B]",
+          "usage": "Small label above the center value in DonutChart (e.g. 'Total', 'Followers')."
+        }
+      }
+    },
+    "spacing": {
+      "_note": "All spacing uses Tailwind's default 4px base scale. Key values used in this app:",
+      "page_max_width": "max-w-[1280px]",
+      "page_horizontal_padding": "px-6 (24px)",
+      "page_vertical_padding": "pt-5 pb-8",
+      "navbar_padding": "px-8 py-3",
+      "card_padding_default": "p-5 (20px all sides)",
+      "card_padding_large": "p-6 (24px all sides — used on EarningsCard)",
+      "dashboard_grid_gap": "gap-4 (16px)",
+      "row_gap": "mt-4 (16px between grid rows)",
+      "card_internal_stack_gap": "gap-3 (12px) or gap-4 (16px)",
+      "card_header_bottom_margin": "mb-4 or mb-5",
+      "feed_row_vertical_padding": "py-3",
+      "micro_gap_icon_text": "gap-1.5 (6px) or gap-2 (8px) or gap-2.5 (10px)",
+      "legend_item_gap": "gap-2.5 (10px)",
+      "button_horizontal_padding": "px-4 (small pill) to px-4 (standard)",
+      "button_vertical_padding": "py-1.5 (small) or py-2 (medium) or py-2.5 (large full-width)"
+    },
+    "shadows": {
+      "card": {
+        "token": "--shadow-card",
+        "value": "0 8px 24px rgba(17, 17, 17, 0.06)",
+        "tailwind_arbitrary": "shadow-[0_8px_24px_rgba(17,17,17,0.06)]",
+        "usage": "Applied to every white card. The only shadow used on standard surfaces."
+      },
+      "float": {
+        "token": "--shadow-float",
+        "value": "0 12px 30px rgba(17, 17, 17, 0.08)",
+        "tailwind_arbitrary": "shadow-[0_12px_30px_rgba(17,17,17,0.08)]",
+        "usage": "Reserved for modals, dropdowns, or elevated overlays."
+      },
+      "orange": {
+        "token": "--shadow-orange",
+        "value": "0 6px 14px rgba(255, 106, 0, 0.20)",
+        "tailwind_arbitrary": "shadow-[0_6px_14px_rgba(255,106,0,0.20)]",
+        "usage": "Applied to orange primary buttons. Adds warm glow under the CTA."
+      },
+      "orange_sm": {
+        "value": "0 4px 12px rgba(255, 106, 0, 0.22)",
+        "tailwind_arbitrary": "shadow-[0_4px_12px_rgba(255,106,0,0.22)]",
+        "usage": "Smaller orange glow — used on inline 'View all' pill button."
+      },
+      "purple": {
+        "value": "0 8px 24px rgba(111, 66, 245, 0.22)",
+        "tailwind_arbitrary": "shadow-[0_8px_24px_rgba(111,66,245,0.22)]",
+        "usage": "Applied to PromoCard (purple background card). Color-matched shadow."
+      },
+      "white_sm": {
+        "value": "0 4px 12px rgba(0,0,0,0.12)",
+        "tailwind_arbitrary": "shadow-[0_4px_12px_rgba(0,0,0,0.12)]",
+        "usage": "White CTA button on PromoCard."
+      }
+    },
+    "radii": {
+      "card": {
+        "token": "--radius-card",
+        "value": "20px",
+        "tailwind_arbitrary": "rounded-[20px]",
+        "usage": "Every card container in the app. The primary surface radius."
+      },
+      "card_lg": {
+        "token": "--radius-card-lg",
+        "value": "24px",
+        "tailwind_arbitrary": "rounded-[24px]",
+        "usage": "Reserved for larger modal or feature surfaces."
+      },
+      "mini_tile": {
+        "value": "14px",
+        "tailwind_arbitrary": "rounded-[14px]",
+        "usage": "Mini stat tiles inside ProfileCard (subscribers, views, videos)."
+      },
+      "thumbnail": {
+        "value": "12px",
+        "tailwind_arbitrary": "rounded-[12px]",
+        "usage": "Content thumbnails in TopContentCard."
+      },
+      "pill": {
+        "value": "9999px",
+        "tailwind": "rounded-full",
+        "usage": "All buttons, badges, chips, avatars, icon buttons, tab switchers, dots."
+      }
+    }
+  },
+  "global_layout": {
+    "page_shell": {
+      "classes": "min-h-screen bg-canvas font-sans",
+      "note": "The outermost div. bg-canvas applies the warm taupe background. font-sans sets Plus Jakarta Sans globally."
+    },
+    "main_content_wrapper": {
+      "classes": "max-w-[1280px] mx-auto px-6 pt-5 pb-8",
+      "note": "Centred constrained column. All dashboard content lives inside this."
+    },
+    "grid_4col": {
+      "classes": "grid grid-cols-4 gap-4",
+      "usage": "Row 2 (Profile + 3 Stats) and Row 3 (Earnings-span-2 + Audience + Promo)."
+    },
+    "grid_2col": {
+      "classes": "grid grid-cols-2 gap-4",
+      "usage": "Row 4 (Activity + TopContent)."
+    },
+    "col_span_2": {
+      "classes": "col-span-2",
+      "usage": "EarningsCard takes two columns in the 4-col chart row."
+    },
+    "row_spacing": {
+      "classes": "mt-4",
+      "usage": "Applied to every grid row div to create consistent 16px gaps between rows."
+    },
+    "page_header": {
+      "classes": "mb-2 flex items-center justify-between",
+      "note": "The greeting section above the first card row. Not a card itself."
+    }
+  },
+  "components": {
+    "NavBar": {
+      "purpose": "Sticky top navigation bar. Minimal chrome — brand identity + quick action icons only.",
+      "container": "sticky top-0 z-10 bg-[#B8A79E]/80 backdrop-blur-md px-8 py-3",
+      "inner_wrapper": "max-w-[1280px] mx-auto flex items-center justify-between",
+      "brand": {
+        "logo_container": "w-8 h-8 rounded-full bg-[#FF6A00] flex items-center justify-center",
+        "logo_note": "Orange circle with a 2×2 grid SVG icon in white. Two squares at full opacity, two at 0.7.",
+        "wordmark": "text-[15px] font-bold text-[#111111]",
+        "gap": "flex items-center gap-3"
+      },
+      "right_actions": {
+        "layout": "flex items-center gap-2",
+        "icon_button": "w-9 h-9 rounded-full bg-white/60 flex items-center justify-center hover:bg-white/90 transition-colors",
+        "icon_stroke": "#2A2A2A at strokeWidth 1.8",
+        "notification_dot": "absolute top-1.5 right-1.5 w-2 h-2 bg-[#FF6A00] rounded-full border-2 border-[#B8A79E]",
+        "avatar": "w-9 h-9 rounded-full bg-gradient-to-br from-[#FF6A00] to-[#F7A8BD] flex items-center justify-center text-white font-bold text-[12px] cursor-pointer",
+        "avatar_note": "Initials-based. Gradient from orange to pink. No image needed."
+      },
+      "rules": [
+        "NavBar must always be sticky top-0 z-10.",
+        "Background is canvas color at 80% opacity with backdrop-blur-md for a frosted glass effect.",
+        "Keep NavBar content minimal — brand left, actions right only.",
+        "Icon buttons are white/60 pill circles — never square.",
+        "The orange notification dot uses border-2 in the canvas color to create a ring gap effect."
+      ]
+    },
+    "ProfileCard": {
+      "purpose": "Creator identity card. One card, one job: show who the creator is at a glance.",
+      "container": "bg-white rounded-[20px] p-5 flex flex-col gap-4 shadow-[0_8px_24px_rgba(17,17,17,0.06)]",
+      "sections": {
+        "header": {
+          "layout": "flex items-start justify-between",
+          "avatar": "w-12 h-12 rounded-full bg-gradient-to-br from-[#FF6A00] to-[#F7A8BD] flex items-center justify-center text-white font-bold text-base shrink-0",
+          "name": "text-[15px] font-bold text-[#111111] leading-tight",
+          "niche": "text-[11px] text-[#8B8B8B] font-medium",
+          "avatar_text_gap": "flex items-center gap-3"
+        },
+        "follow_button": {
+          "default_state": "bg-[#111111] text-white text-[12px] font-semibold px-4 py-1.5 rounded-full transition-all",
+          "following_state": "bg-[#F6F3F0] text-[#111111] text-[12px] font-semibold px-4 py-1.5 rounded-full transition-all",
+          "note": "Toggle between black (unfollow) and warm-gray (following). transition-all for smooth toggle."
+        },
+        "stat_tiles": {
+          "grid": "grid grid-cols-3 gap-2 pt-1",
+          "tile": "bg-[#FFF6EA] rounded-[14px] px-3 py-2.5 text-center",
+          "value": "text-[15px] font-bold text-[#111111] leading-none",
+          "label": "text-[10px] text-[#8B8B8B] font-medium mt-1",
+          "note": "Cream (#FFF6EA) tiles with 14px radius. Three tiles: Subscribers, Total views, Videos."
+        },
+        "status_row": {
+          "layout": "flex items-center gap-2",
+          "dot": "w-2 h-2 rounded-full bg-[#60C488]",
+          "text": "text-[11px] text-[#666666] font-medium",
+          "note": "Green dot + engagement rate. Green means online/healthy."
+        }
+      }
+    },
+    "StatCard": {
+      "purpose": "Single metric card with trend context. Shows one KPI at a time — never multiple.",
+      "container": "bg-white rounded-[20px] p-5 flex flex-col gap-3 shadow-[0_8px_24px_rgba(17,17,17,0.06)]",
+      "props": {
+        "label": "string — UPPERCASE eyebrow",
+        "value": "string — hero metric value",
+        "delta": "string — delta string e.g. '+12.3%' or '−2.3%'",
+        "positive": "boolean — controls Delta and Sparkline color",
+        "sparkData": "number[] — 8 data points for Sparkline",
+        "accentColor": "hex string — Sparkline line color when positive. Defaults to #FF6A00."
+      },
+      "sections": {
+        "header": {
+          "layout": "flex items-start justify-between",
+          "label": "text-[11px] font-semibold text-[#8B8B8B] uppercase tracking-wide",
+          "value": "text-[28px] font-bold text-[#111111] leading-tight mt-0.5"
+        },
+        "footer": {
+          "layout": "flex items-end justify-between",
+          "caption": "text-[11px] text-[#8B8B8B] — always 'vs last month'",
+          "sparkline": "Sparkline component, color = accentColor when positive, #E36A6A when negative"
+        }
+      },
+      "accent_colors_used": {
+        "views": "#FF6A00 (orange)",
+        "revenue": "#6BB8B1 (teal)",
+        "followers_negative": "#E36A6A (red — passed as accentColor for negative)"
+      }
+    },
+    "EarningsCard": {
+      "purpose": "Revenue breakdown by source. Chart card — one chart, one legend, one set of amounts.",
+      "container": "bg-white rounded-[20px] p-6 shadow-[0_8px_24px_rgba(17,17,17,0.06)]",
+      "grid_span": "col-span-2 in a 4-col grid",
+      "sections": {
+        "header": {
+          "layout": "flex items-start justify-between mb-5",
+          "eyebrow": "text-[11px] font-semibold text-[#8B8B8B] uppercase tracking-wide",
+          "title": "text-[20px] font-bold text-[#111111] mt-0.5",
+          "subtitle_inline": "text-[13px] font-medium text-[#8B8B8B] — appended inline after the value",
+          "link_button": "text-[12px] font-semibold text-[#666666] flex items-center gap-1 hover:text-[#111111] transition-colors"
+        },
+        "body": {
+          "layout": "flex items-center gap-8",
+          "donut": "DonutChart size=150 strokeWidth=22",
+          "legend": {
+            "layout": "flex flex-col gap-3",
+            "row": "flex items-center gap-2.5",
+            "dot": "w-2.5 h-2.5 rounded-full shrink-0",
+            "label": "text-[12px] text-[#666666] font-medium w-20",
+            "percent": "text-[12px] font-bold text-[#111111]"
+          },
+          "amounts": {
+            "layout": "ml-auto flex flex-col gap-3",
+            "value": "text-[13px] font-bold text-[#111111] text-right"
+          }
+        }
+      },
+      "segments": [
+        {
+          "label": "YouTube",
+          "value": 45,
+          "color": "#FF6A00"
+        },
+        {
+          "label": "Brand Deals",
+          "value": 28,
+          "color": "#F7A8BD"
+        },
+        {
+          "label": "Merch",
+          "value": 17,
+          "color": "#6BB8B1"
+        },
+        {
+          "label": "Other",
+          "value": 10,
+          "color": "#ECE7E2"
+        }
+      ]
+    },
+    "AudienceCard": {
+      "purpose": "Geographic audience distribution. Compact chart card in a 1-col slot.",
+      "container": "bg-white rounded-[20px] p-5 shadow-[0_8px_24px_rgba(17,17,17,0.06)]",
+      "sections": {
+        "header": {
+          "eyebrow": "text-[11px] font-semibold text-[#8B8B8B] uppercase tracking-wide mb-1",
+          "title": "text-[18px] font-bold text-[#111111] mb-4"
+        },
+        "chart": {
+          "wrapper": "flex justify-center mb-4",
+          "donut": "DonutChart size=130 strokeWidth=18"
+        },
+        "legend": {
+          "grid": "grid grid-cols-2 gap-x-3 gap-y-2",
+          "row": "flex items-center gap-1.5",
+          "dot": "w-2 h-2 rounded-full shrink-0",
+          "text": "text-[11px] text-[#666666]",
+          "percent": "font-semibold text-[#111111] — inline within the text span"
+        }
+      },
+      "segments": [
+        {
+          "label": "USA",
+          "value": 38,
+          "color": "#FF6A00"
+        },
+        {
+          "label": "Europe",
+          "value": 29,
+          "color": "#F7A8BD"
+        },
+        {
+          "label": "Asia",
+          "value": 23,
+          "color": "#6BB8B1"
+        },
+        {
+          "label": "Other",
+          "value": 10,
+          "color": "#D8E6DE"
+        }
+      ]
+    },
+    "PromoCard": {
+      "purpose": "High-attention upgrade or promotional CTA. The only non-white card in the dashboard.",
+      "container": "bg-[#6F42F5] rounded-[20px] p-5 flex flex-col justify-between shadow-[0_8px_24px_rgba(111,66,245,0.22)]",
+      "min_height": "200px via inline style",
+      "sections": {
+        "icon_chip": "w-9 h-9 rounded-full bg-white/20 flex items-center justify-center mb-4",
+        "headline": "text-white font-bold text-[16px] leading-snug",
+        "subtext": "text-white/60 text-[12px] mt-1.5 leading-relaxed",
+        "cta_button": "mt-4 w-full bg-white text-[#6F42F5] font-bold text-[13px] py-2.5 rounded-full flex items-center justify-center gap-1.5 hover:bg-white/90 transition-colors shadow-[0_4px_12px_rgba(0,0,0,0.12)]"
+      },
+      "rules": [
+        "Background is always the full purple (#6F42F5) — not a gradient.",
+        "Icon container uses white/20 (20% opacity white) for a frosted chip look.",
+        "CTA is white with purple text — the inversion of the card's own color.",
+        "Subtext uses white/60 (60% opacity) — never a gray text color on a colored card.",
+        "Shadow is color-matched to purple, not the default card shadow.",
+        "Use flex-col justify-between so the CTA always anchors to the bottom."
+      ]
+    },
+    "ActivityCard": {
+      "purpose": "Real-time notification feed. Shows recent events with unread state.",
+      "container": "bg-white rounded-[20px] p-5 shadow-[0_8px_24px_rgba(17,17,17,0.06)]",
+      "sections": {
+        "header": {
+          "layout": "flex items-center justify-between mb-4",
+          "title": "text-[16px] font-bold text-[#111111]",
+          "badge": "bg-[#FF6A00] text-white text-[10px] font-bold px-2 py-0.5 rounded-full"
+        },
+        "feed_list": {
+          "container": "flex flex-col divide-y divide-[#ECE7E2]",
+          "row": "flex items-start gap-3 py-3 first:pt-0 last:pb-0",
+          "icon_chip": "w-8 h-8 rounded-full flex items-center justify-center text-[14px] shrink-0 — background is set inline from item.bg",
+          "icon_bg_map": {
+            "milestone": "#FFF6EA (cream)",
+            "comment": "#E8EFE6 (mint)",
+            "follow": "#F9E2E9 (blush)",
+            "revenue": "#EEE8FF (lavender)",
+            "subscriber": "#FFF6EA (cream)"
+          },
+          "title": "text-[13px] font-semibold text-[#111111] leading-tight",
+          "subtitle": "text-[11px] text-[#8B8B8B] mt-0.5 truncate",
+          "timestamp": "text-[10px] text-[#8B8B8B] shrink-0 mt-0.5",
+          "unread_dot": "w-2 h-2 rounded-full bg-[#FF6A00] shrink-0 mt-1.5"
+        },
+        "footer": {
+          "container": "flex items-center justify-between mt-4 pt-3 border-t border-[#ECE7E2]",
+          "ghost_action": "text-[12px] font-semibold text-[#666666] hover:text-[#111111] transition-colors",
+          "primary_action": "text-[12px] font-bold text-white bg-[#FF6A00] px-4 py-1.5 rounded-full hover:bg-[#F35D00] transition-colors shadow-[0_4px_12px_rgba(255,106,0,0.22)]"
+        }
+      },
+      "rules": [
+        "Dividers are divide-y on the list container — never individual borders on rows.",
+        "first:pt-0 last:pb-0 removes padding from the first and last row for flush alignment.",
+        "Icon chips use warm pastel backgrounds — one per event type, never random.",
+        "Unread orange dot sits at the far right of unread rows, mt-1.5 to align with the title."
+      ]
+    },
+    "TopContentCard": {
+      "purpose": "Ranked list of best-performing content with a switchable metric tab.",
+      "container": "bg-white rounded-[20px] p-5 shadow-[0_8px_24px_rgba(17,17,17,0.06)]",
+      "sections": {
+        "header": {
+          "layout": "flex items-center justify-between mb-4",
+          "title": "text-[16px] font-bold text-[#111111]",
+          "tab_switcher": {
+            "container": "flex items-center gap-1 bg-[#F6F3F0] rounded-full p-0.5",
+            "active_tab": "text-[11px] font-semibold px-3 py-1 rounded-full transition-all bg-white text-[#111111] shadow-sm",
+            "inactive_tab": "text-[11px] font-semibold px-3 py-1 rounded-full transition-all text-[#8B8B8B]",
+            "tabs": [
+              "views",
+              "revenue",
+              "ctr"
+            ]
+          }
+        },
+        "list": {
+          "container": "flex flex-col gap-3",
+          "row": "flex items-center gap-3 group cursor-pointer",
+          "rank": "text-[11px] font-bold text-[#8B8B8B] w-4 shrink-0",
+          "thumbnail": "w-10 h-10 rounded-[12px] bg-gradient-to-br {gradient_class} shrink-0",
+          "thumbnail_gradients": [
+            "from-[#FF6A00] to-[#F7A8BD]",
+            "from-[#6F42F5] to-[#6BB8B1]",
+            "from-[#6BB8B1] to-[#D8E6DE]",
+            "from-[#F7A8BD] to-[#FFF6EA]"
+          ],
+          "title": "text-[13px] font-semibold text-[#111111] leading-tight truncate group-hover:text-[#FF6A00] transition-colors",
+          "meta": "text-[11px] text-[#8B8B8B]",
+          "delta": "Delta component aligned to row right"
+        },
+        "footer_button": "mt-4 w-full border border-[#ECE7E2] text-[#111111] font-semibold text-[13px] py-2.5 rounded-full hover:bg-[#F6F3F0] transition-colors"
+      },
+      "rules": [
+        "Tab switcher uses bg-[#F6F3F0] pill container — active tab is white elevated, inactive is muted.",
+        "Thumbnail is a gradient rect, not an image — use two-stop gradients from the system palette.",
+        "Title row uses group + group-hover:text-[#FF6A00] for orange highlight on hover.",
+        "Footer is always a full-width secondary pill button (see button.secondary_full_width).",
+        "The active tab drives which metric is shown — switching is stateful via useState."
+      ]
+    }
+  },
+  "primitives": {
+    "DonutChart": {
+      "purpose": "Reusable SVG donut chart. Used in EarningsCard and AudienceCard.",
+      "props": {
+        "segments": "{ label: string, value: number, color: hex }[] — values are relative, not required to sum to 100",
+        "size": "number — diameter in px. Default 160.",
+        "strokeWidth": "number — arc thickness in px. Default 20.",
+        "centerLabel": "string — bold value shown in center",
+        "centerSublabel": "string — small label above centerLabel"
+      },
+      "implementation": {
+        "method": "SVG circles with strokeDasharray/strokeDashoffset to create arcs",
+        "rotation": "SVG is rotated -90deg via inline style so segments start from the top",
+        "gap": "4px between each segment achieved by subtracting GAP from segLen",
+        "cap": "strokeLinecap='round' for soft rounded arc ends",
+        "center_overlay": "Absolute positioned div over the SVG using inset-0"
+      },
+      "center_label_classes": {
+        "wrapper": "absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none",
+        "sublabel": "text-[11px] text-[#8B8B8B] font-medium mb-0.5",
+        "value": "text-2xl font-bold text-[#111111] leading-none"
+      },
+      "sizing_guide": {
+        "large_featured": "size=150 strokeWidth=22 — EarningsCard",
+        "medium_compact": "size=130 strokeWidth=18 — AudienceCard"
+      }
+    },
+    "Sparkline": {
+      "purpose": "Inline SVG polyline trend chart. Used inside StatCard footer.",
+      "props": {
+        "data": "number[] — 8 data points, raw values (not normalized)",
+        "color": "hex string — line stroke color. Default #FF6A00."
+      },
+      "implementation": {
+        "dimensions": "80px wide × 28px tall",
+        "normalization": "Values are normalized to the min/max range within the data set",
+        "padding": "2px top and bottom padding so the line never clips",
+        "stroke": "strokeWidth=2 strokeLinecap=round strokeLinejoin=round opacity=0.85"
+      },
+      "color_rules": {
+        "positive_views": "#FF6A00",
+        "positive_revenue": "#6BB8B1",
+        "negative": "#E36A6A — passed as accentColor prop on StatCard"
+      }
+    },
+    "Delta": {
+      "purpose": "Compact inline trend indicator with directional triangle and percentage.",
+      "props": {
+        "value": "string — formatted delta string e.g. '+12.3%' or '−2.3%'",
+        "positive": "boolean — controls triangle direction and text color"
+      },
+      "classes": {
+        "wrapper": "flex items-center gap-0.5 text-[11px] font-semibold",
+        "positive_color": "text-[#60C488]",
+        "negative_color": "text-[#E36A6A]"
+      },
+      "icon": {
+        "size": "10×10px SVG",
+        "up_path": "M5 2 L9 8 L1 8 Z",
+        "down_path": "M5 8 L9 2 L1 2 Z",
+        "fill": "currentColor (inherits text color)"
+      }
+    }
+  },
+  "buttons": {
+    "_note": "All buttons use rounded-full (pill shape). Never square or lightly rounded. Every interactive element uses transition-colors.",
+    "primary_orange": {
+      "description": "Main CTA. Used for Export report, View all, and any high-priority action.",
+      "classes": "bg-[#FF6A00] text-white font-bold text-[12px] px-4 py-2 rounded-full flex items-center gap-1.5 hover:bg-[#F35D00] transition-colors shadow-[0_6px_14px_rgba(255,106,0,0.20)]",
+      "hover": "bg-[#F35D00]",
+      "shadow": "shadow-[0_6px_14px_rgba(255,106,0,0.20)]"
+    },
+    "primary_orange_inline": {
+      "description": "Smaller inline orange pill. Used in ActivityCard footer.",
+      "classes": "text-[12px] font-bold text-white bg-[#FF6A00] px-4 py-1.5 rounded-full hover:bg-[#F35D00] transition-colors shadow-[0_4px_12px_rgba(255,106,0,0.22)]"
+    },
+    "secondary_full_width": {
+      "description": "Full-width outlined pill. Used as the bottom action on TopContentCard.",
+      "classes": "w-full border border-[#ECE7E2] text-[#111111] font-semibold text-[13px] py-2.5 rounded-full hover:bg-[#F6F3F0] transition-colors"
+    },
+    "black_pill": {
+      "description": "High-contrast dark action. Used as the Follow button in ProfileCard (default state).",
+      "classes": "bg-[#111111] text-white text-[12px] font-semibold px-4 py-1.5 rounded-full transition-all"
+    },
+    "ghost_pill": {
+      "description": "Muted state. Used as the Following (toggled) button in ProfileCard.",
+      "classes": "bg-[#F6F3F0] text-[#111111] text-[12px] font-semibold px-4 py-1.5 rounded-full transition-all"
+    },
+    "text_ghost": {
+      "description": "Low-emphasis inline action. Used for 'Mark all as read' in ActivityCard footer.",
+      "classes": "text-[12px] font-semibold text-[#666666] hover:text-[#111111] transition-colors"
+    },
+    "text_link": {
+      "description": "Compact inline text link with trailing arrow icon. Used in EarningsCard.",
+      "classes": "text-[12px] font-semibold text-[#666666] flex items-center gap-1 hover:text-[#111111] transition-colors"
+    },
+    "icon_button_nav": {
+      "description": "Circular frosted icon button in NavBar.",
+      "classes": "w-9 h-9 rounded-full bg-white/60 flex items-center justify-center hover:bg-white/90 transition-colors"
+    },
+    "promo_cta": {
+      "description": "White inverted CTA on the purple PromoCard.",
+      "classes": "mt-4 w-full bg-white text-[#6F42F5] font-bold text-[13px] py-2.5 rounded-full flex items-center justify-center gap-1.5 hover:bg-white/90 transition-colors shadow-[0_4px_12px_rgba(0,0,0,0.12)]"
+    }
+  },
+  "badges_and_chips": {
+    "orange_badge": {
+      "description": "Count or status badge. Used for '2 NEW' in ActivityCard.",
+      "classes": "bg-[#FF6A00] text-white text-[10px] font-bold px-2 py-0.5 rounded-full"
+    },
+    "tab_active": {
+      "description": "Active state in pill tab switcher.",
+      "classes": "text-[11px] font-semibold px-3 py-1 rounded-full transition-all bg-white text-[#111111] shadow-sm"
+    },
+    "tab_inactive": {
+      "description": "Inactive state in pill tab switcher.",
+      "classes": "text-[11px] font-semibold px-3 py-1 rounded-full transition-all text-[#8B8B8B]"
+    },
+    "tab_switcher_container": {
+      "classes": "flex items-center gap-1 bg-[#F6F3F0] rounded-full p-0.5"
+    }
+  },
+  "indicators": {
+    "unread_dot": {
+      "classes": "w-2 h-2 rounded-full bg-[#FF6A00] shrink-0",
+      "usage": "Feed row unread marker."
+    },
+    "online_dot": {
+      "classes": "w-2 h-2 rounded-full bg-[#60C488]",
+      "usage": "Active / healthy status in ProfileCard."
+    },
+    "legend_dot_large": {
+      "classes": "w-2.5 h-2.5 rounded-full shrink-0",
+      "usage": "Chart legend in EarningsCard — slightly larger at 10px."
+    },
+    "legend_dot_small": {
+      "classes": "w-2 h-2 rounded-full shrink-0",
+      "usage": "Chart legend in AudienceCard — standard 8px."
+    }
+  },
+  "avatars": {
+    "large_creator": {
+      "size": "w-12 h-12",
+      "shape": "rounded-full",
+      "background": "bg-gradient-to-br from-[#FF6A00] to-[#F7A8BD]",
+      "text": "text-white font-bold text-base",
+      "usage": "Creator avatar in ProfileCard header."
+    },
+    "small_nav": {
+      "size": "w-9 h-9",
+      "shape": "rounded-full",
+      "background": "bg-gradient-to-br from-[#FF6A00] to-[#F7A8BD]",
+      "text": "text-white font-bold text-[12px]",
+      "usage": "User avatar in NavBar."
+    },
+    "activity_icon": {
+      "size": "w-8 h-8",
+      "shape": "rounded-full",
+      "background": "Set inline from event type — see ActivityCard.icon_bg_map",
+      "text": "text-[14px] (emoji)",
+      "usage": "Event type icon chip in ActivityCard rows."
+    }
+  },
+  "card_patterns": {
+    "standard_card_shell": {
+      "classes": "bg-white rounded-[20px] p-5 shadow-[0_8px_24px_rgba(17,17,17,0.06)]",
+      "note": "Use this for every new card. Do not deviate from these exact classes."
+    },
+    "standard_card_header": {
+      "classes": "flex items-center justify-between mb-4",
+      "title_classes": "text-[16px] font-bold text-[#111111]",
+      "note": "Standard header row for cards with a title on left and an action/badge on right."
+    },
+    "eyebrow_plus_title": {
+      "eyebrow": "text-[11px] font-semibold text-[#8B8B8B] uppercase tracking-wide",
+      "title": "text-[18px] or text-[20px] font-bold text-[#111111]",
+      "gap": "mb-1 on eyebrow, then title follows naturally",
+      "note": "Used in chart cards (EarningsCard, AudienceCard). Eyebrow first, bigger title second."
+    },
+    "feed_row": {
+      "container": "flex flex-col divide-y divide-[#ECE7E2]",
+      "row": "flex items-start gap-3 py-3 first:pt-0 last:pb-0",
+      "note": "Standard pattern for any notification or activity feed inside a card."
+    },
+    "card_footer_divider": {
+      "classes": "mt-4 pt-3 border-t border-[#ECE7E2]",
+      "note": "Add this before any bottom action area in a card that has a list above it."
+    },
+    "metric_tile": {
+      "classes": "bg-[#FFF6EA] rounded-[14px] px-3 py-2.5 text-center",
+      "value": "text-[15px] font-bold text-[#111111] leading-none",
+      "label": "text-[10px] text-[#8B8B8B] font-medium mt-1",
+      "note": "Cream mini-tiles for inline stat blocks. Use in profile or summary cards."
+    }
+  },
+  "layout_patterns": {
+    "dashboard_grid": {
+      "description": "The full 4-row dashboard layout as used in App.jsx.",
+      "rows": [
+        {
+          "name": "page_header",
+          "classes": "mb-2 flex items-center justify-between",
+          "content": "Greeting text left, date + primary CTA right"
+        },
+        {
+          "name": "profile_and_stats",
+          "classes": "grid grid-cols-4 gap-4 mt-4",
+          "content": "ProfileCard (1 col) + 3 StatCards (1 col each)"
+        },
+        {
+          "name": "charts_and_promo",
+          "classes": "grid grid-cols-4 gap-4 mt-4",
+          "content": "EarningsCard (col-span-2) + AudienceCard (1 col) + PromoCard (1 col)"
+        },
+        {
+          "name": "feeds",
+          "classes": "grid grid-cols-2 gap-4 mt-4",
+          "content": "ActivityCard (1 col) + TopContentCard (1 col)"
+        }
+      ]
+    },
+    "adding_new_row": {
+      "instruction": "Add a new div with classes 'grid grid-cols-N gap-4 mt-4' as the next sibling inside <main>. Always use gap-4 and mt-4 for row spacing."
+    },
+    "adding_new_card": {
+      "instruction": "Start with the standard_card_shell classes. Add a standard_card_header. Then compose the internal layout. Never invent new colors, radii, or shadow values."
+    }
+  },
+  "icon_conventions": {
+    "library": "None — all icons are inline SVG",
+    "style": "Monoline, medium weight (strokeWidth 1.8 to 2)",
+    "size": "12×12px to 18×18px depending on context",
+    "stroke_color_on_light": "#2A2A2A",
+    "stroke_color_on_dark": "white or currentColor",
+    "arrow_path": "M2 6h8M6.5 2.5 10 6l-3.5 3.5 — used consistently for all 'go to' arrow icons",
+    "rules": [
+      "Always use strokeLinecap='round' and strokeLinejoin='round'.",
+      "Do not add fill to stroke-based icons.",
+      "Icon containers are always circular pill shapes.",
+      "Keep SVG viewBox tight to icon dimensions."
+    ]
+  },
+  "ai_build_rules": {
+    "_title": "Mandatory rules for AI when building any new feature in this app",
+    "rules": [
+      "ALWAYS start new cards with: bg-white rounded-[20px] p-5 shadow-[0_8px_24px_rgba(17,17,17,0.06)]",
+      "ALWAYS use p-6 instead of p-5 for cards that contain a chart or dense content block.",
+      "NEVER use border-radius values other than rounded-full, rounded-[12px], rounded-[14px], rounded-[20px], or rounded-[24px].",
+      "NEVER use a color not defined in the tokens.colors section above.",
+      "NEVER use Tailwind's built-in color names (e.g. blue-500, gray-200). Always use the design system hex values.",
+      "NEVER add a dark mode variant. This system is light-only.",
+      "NEVER use square buttons or inputs. All interactive controls must use rounded-full or the card radii.",
+      "ALWAYS add transition-colors to any element with a hover state.",
+      "ALWAYS use the standard eyebrow pattern (text-[11px] font-semibold text-[#8B8B8B] uppercase tracking-wide) for section labels.",
+      "ALWAYS use divide-y divide-[#ECE7E2] on feed list containers, not individual row borders.",
+      "ALWAYS use first:pt-0 last:pb-0 on feed row items when using py-3.",
+      "ALWAYS use font-bold text-[#111111] for any primary card heading or metric value.",
+      "ALWAYS use text-[#666666] for secondary body copy and text-[#8B8B8B] for meta/label copy.",
+      "ALWAYS use shadow-[0_6px_14px_rgba(255,106,0,0.20)] on orange primary buttons.",
+      "NEVER create a new shadow value — use only the shadow values defined in tokens.shadows.",
+      "When adding a new chart, use DonutChart with the same segment color order: #FF6A00 first, then #F7A8BD, #6BB8B1, #D8E6DE/#ECE7E2.",
+      "When adding a new stat metric, use the StatCard component pattern with a Sparkline and Delta.",
+      "When adding a new activity type, add its icon background to the activity icon_bg_map using an existing tint surface color.",
+      "PromoCard is the only card allowed to use a non-white background. Use #6F42F5 for pro/upgrade, #FF6A00 tints for urgency.",
+      "All text on colored card backgrounds (PromoCard) must use white or white/60 — never a gray color.",
+      "Tab switchers must always use the pill container pattern: bg-[#F6F3F0] rounded-full p-0.5 with white active tab.",
+      "All gradient thumbnails must use exactly two stops from the design system palette.",
+      "Page-level layout grid must use gap-4 and mt-4. Never change these spacing values.",
+      "Never add more than one primary orange CTA per card.",
+      "When in doubt about a style decision, look for the closest existing component in this file and replicate its exact classes."
+    ]
+  },
+  "do_and_dont": {
+    "do": [
+      "Use bg-white rounded-[20px] p-5 shadow-[0_8px_24px_rgba(17,17,17,0.06)] as the base for every new card.",
+      "Use orange (#FF6A00) for the single most important action in any view.",
+      "Use warm tint surfaces (cream, blush, mint, lavender) for icon chips and micro-tiles.",
+      "Use divide-y divide-[#ECE7E2] for list separators.",
+      "Use the pill tab switcher pattern for any multi-mode data toggle.",
+      "Use group + group-hover: for hover effects on list rows.",
+      "Use DonutChart for any proportional breakdown visualization.",
+      "Use Sparkline for any time-series trend inside a stat card.",
+      "Use Delta for any numeric change indicator.",
+      "Keep card content focused — one card solves one job."
+    ],
+    "dont": [
+      "Don't introduce new colors not listed in tokens.colors.",
+      "Don't use square or mildly-rounded corners anywhere.",
+      "Don't use cold blue-gray or enterprise-gray tones.",
+      "Don't add heavy borders to cards — shadow does the work.",
+      "Don't use dark backgrounds for content cards.",
+      "Don't overuse orange — it's reserved for the primary action only.",
+      "Don't create dense tables or complex multi-column forms.",
+      "Don't add long descriptive paragraphs inside cards.",
+      "Don't import any external icon library — use inline SVG.",
+      "Don't import any chart library — use the custom DonutChart and Sparkline primitives.",
+      "Don't add new shadow values — use only the defined shadow tokens.",
+      "Don't use Tailwind built-in color tokens — always use the design system hex values."
+    ]
+  }
+}

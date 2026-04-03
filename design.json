@@ -1,0 +1,530 @@
+{
+  "name": "Warm Modular Commerce Dashboard",
+  "version": "1.0.0",
+  "purpose": "High-level design direction for AI systems to recreate the visual language of the reference screenshot across a marketplace, dashboard, and lightweight productivity app.",
+  "style_summary": {
+    "archetype": "Premium playful marketplace UI with analytics widgets",
+    "mood": [
+      "warm",
+      "friendly",
+      "curated",
+      "high-contrast",
+      "modular",
+      "soft but polished"
+    ],
+    "keywords": [
+      "rounded cards",
+      "pill actions",
+      "editorial spacing",
+      "bright orange focal accents",
+      "soft pastel charts",
+      "minimal chrome",
+      "dashboard mosaic"
+    ],
+    "overall_direction": "Design everything as a collection of self-contained white cards placed on a warm taupe canvas. The UI should feel like a premium mobile-first marketplace and personal dashboard hybrid: approachable, stylish, and efficient without becoming corporate or sterile."
+  },
+  "global_ai_instructions": [
+    "Prefer a card-based composition over full-bleed layouts.",
+    "Use white or near-white surfaces on top of a warm mushroom-taupe page background.",
+    "Make orange the main call-to-action color and use it sparingly so it remains special.",
+    "Pair compact information density with generous internal padding.",
+    "Favor rounded rectangles and pill buttons over sharp corners.",
+    "Keep text dark, clean, and modern with very limited decorative styling.",
+    "Use pastel support colors for charts, tags, and secondary emphasis.",
+    "Let each card solve one small job clearly: profile, metric, chart, notification, promotion, or confirmation.",
+    "Avoid heavy borders, dense grids, harsh shadows, or cold enterprise styling.",
+    "The interface should feel mobile-native even when used in larger layouts."
+  ],
+  "foundations": {
+    "structure": {
+      "layout_model": "Masonry-like dashboard made from independent cards of different heights but consistent visual language.",
+      "page_background": {
+        "color": "#B8A79E",
+        "description": "Warm taupe or mushroom tone. This background creates contrast with white cards and gives the UI its lifestyle/fashion sensibility."
+      },
+      "surface_strategy": [
+        "Primary surfaces are white.",
+        "Occasional tinted surfaces can use pale blue, cream, blush, lavender, mint, or peach.",
+        "Never use dark surfaces for large cards except for small icon chips or dense emphasis areas."
+      ],
+      "container_behavior": [
+        "Cards should stand apart with visible gaps between them.",
+        "Do not merge many functions into one large panel unless the content is closely related.",
+        "Preserve outer breathing room so the dashboard never feels edge-to-edge."
+      ]
+    },
+    "spacing": {
+      "system": [4, 8, 12, 16, 20, 24, 32],
+      "philosophy": "Compact, premium spacing. Content is dense but never cramped. Most cards use 16 to 24px internal padding.",
+      "rules": {
+        "card_padding": "16px default, 20px for feature cards, 24px for large charts or modals",
+        "stack_gap": "12px to 16px between elements inside cards",
+        "dashboard_gap": "14px to 18px between cards",
+        "micro_gap": "4px to 8px for label-to-value or icon-to-text spacing",
+        "button_padding": "Horizontal padding should feel generous, typically 14px to 20px"
+      }
+    },
+    "shape": {
+      "corner_radius_scale": {
+        "small": 12,
+        "medium": 16,
+        "large": 20,
+        "xlarge": 24,
+        "pill": 999
+      },
+      "usage": [
+        "Primary cards use 20px to 24px radii.",
+        "Buttons and chips use full pill or near-pill curves.",
+        "Media thumbnails use 10px to 16px radii.",
+        "Avoid square corners almost entirely."
+      ]
+    },
+    "color": {
+      "palette": {
+        "canvas_taupe": "#B8A79E",
+        "surface_white": "#FFFFFF",
+        "surface_soft_blue": "#EAF4F8",
+        "surface_soft_cream": "#FFF6EA",
+        "surface_soft_blush": "#F9E2E9",
+        "surface_soft_peach": "#FFD891",
+        "surface_soft_mint": "#E8EFE6",
+        "surface_soft_sage": "#D8E6DE",
+        "surface_soft_lavender": "#EEE8FF",
+        "ink": "#111111",
+        "ink_soft": "#2A2A2A",
+        "text_secondary": "#666666",
+        "text_muted": "#8B8B8B",
+        "line_subtle": "#ECE7E2",
+        "accent_orange": "#FF6A00",
+        "accent_orange_deep": "#F35D00",
+        "accent_black": "#111111",
+        "accent_pink": "#F7A8BD",
+        "accent_teal": "#6BB8B1",
+        "accent_purple": "#6F42F5",
+        "accent_green": "#60C488",
+        "accent_red": "#E36A6A"
+      },
+      "usage_rules": [
+        "Orange is the hero action color for primary buttons, highlights, and chart emphasis.",
+        "Black is used selectively for strong contrast actions like circular icon buttons.",
+        "Pink, teal, mint, and cream are supporting colors, mostly for charts and softly branded panels.",
+        "Text should remain primarily dark charcoal rather than pure black where possible.",
+        "Use muted gray for body support copy and metadata.",
+        "Dividers should be extremely subtle and warm, not cool gray."
+      ],
+      "chart_direction": "Charts should use creamy off-white, orange, soft pink, muted teal, and pale sage. They should feel decorative and editorial, not technical."
+    },
+    "typography": {
+      "character": "Rounded geometric grotesk with a friendly premium feel. Use a modern sans that can feel both product-focused and lifestyle-forward.",
+      "recommended_fonts": [
+        "Satoshi",
+        "Manrope",
+        "Plus Jakarta Sans",
+        "SF Pro Display"
+      ],
+      "fallback_stack": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif",
+      "weights": {
+        "regular": 400,
+        "medium": 500,
+        "semibold": 600,
+        "bold": 700
+      },
+      "scale": {
+        "eyebrow": "10px to 11px",
+        "meta": "11px to 12px",
+        "body": "13px to 14px",
+        "button": "13px to 14px",
+        "card_title": "18px to 22px",
+        "stat_value": "20px to 24px",
+        "hero_value": "28px to 36px"
+      },
+      "rules": [
+        "Headlines should be bold but not oversized.",
+        "Most UI copy is short, crisp, and visually compact.",
+        "Use sentence case almost everywhere.",
+        "Support text should be small and restrained.",
+        "Metrics should be bold and visually anchored."
+      ]
+    },
+    "borders_and_shadows": {
+      "border_style": "Very light, warm, almost invisible outlines when needed.",
+      "border_color": "#ECE7E2",
+      "shadow_style": "Soft ambient elevation, more like a lifted card than a dramatic drop shadow.",
+      "shadow_tokens": {
+        "card": "0 8px 24px rgba(17, 17, 17, 0.06)",
+        "floating": "0 12px 30px rgba(17, 17, 17, 0.08)",
+        "button": "0 6px 14px rgba(255, 106, 0, 0.18)"
+      },
+      "rules": [
+        "Do not stack heavy shadow on top of heavy border.",
+        "Use shadow to separate white cards from the taupe background.",
+        "Keep elevation consistent and understated."
+      ]
+    },
+    "iconography": {
+      "style": "Simple monoline or slightly rounded icons in small containers.",
+      "weight": "Medium stroke",
+      "containers": [
+        "Circular black icon buttons for high-contrast actions",
+        "Soft round chips with tinted fills for feature icons",
+        "Plain icons inline for metadata or accordion rows"
+      ],
+      "rules": [
+        "Icons should feel friendly and compact.",
+        "Avoid overly sharp or skeletal icon sets.",
+        "Pair icons with clear labels rather than relying on symbolism alone."
+      ]
+    },
+    "imagery": {
+      "style": "Lifestyle, retail, and product imagery cropped tightly into rounded tiles.",
+      "rules": [
+        "Use photo mosaics inside cards to create visual richness.",
+        "Images should feel curated rather than generic stock.",
+        "Prefer warm product photography, fashion, accessories, and tactile materials.",
+        "Do not let imagery overpower text hierarchy."
+      ]
+    },
+    "motion": {
+      "tone": "Subtle, quick, and polished.",
+      "guidelines": [
+        "Hover and tap states should feel soft and slightly buoyant.",
+        "Use scale, opacity, and shadow changes instead of dramatic movement.",
+        "Confirmation states should feel gentle and reassuring.",
+        "Avoid enterprise-like loading skeleton complexity; keep motion lightweight."
+      ]
+    }
+  },
+  "composition_principles": [
+    "Build layouts from many small modules instead of a few large slabs.",
+    "Balance information cards with promotional or emotional cards so the system feels alive.",
+    "Place bold accent color in short bursts to guide attention across the page.",
+    "Combine commerce, analytics, and assistant patterns in one family by keeping surfaces, radii, and typography consistent.",
+    "When in doubt, simplify the chrome and let card structure do the work.",
+    "Every card should have a strong first-read element: an avatar, metric, chart, image, or CTA."
+  ],
+  "design_principles": [
+    {
+      "name": "Soft Contrast",
+      "description": "Use warm neutrals and white surfaces to keep the system soft, then introduce contrast through black text, black icon buttons, and bright orange CTAs."
+    },
+    {
+      "name": "One Card, One Job",
+      "description": "Each module should express a single clear purpose and avoid overloading the user with too many control types at once."
+    },
+    {
+      "name": "Editorial Density",
+      "description": "Pack useful information into small cards, but rely on spacing and strong hierarchy so the UI still feels premium."
+    },
+    {
+      "name": "Playful Professionalism",
+      "description": "The design should feel more like a modern creator-commerce app than a corporate dashboard."
+    },
+    {
+      "name": "Mobile First Sophistication",
+      "description": "Even on larger screens, components should preserve a touch-friendly, rounded, app-like feel."
+    }
+  ],
+  "component_families": {
+    "cards": {
+      "base_card": {
+        "description": "The core unit of the system. Most UI exists inside rounded white cards.",
+        "visual_rules": [
+          "Use white backgrounds by default.",
+          "Use 20px to 24px border radius.",
+          "Apply 16px to 24px padding.",
+          "Keep internal composition simple and legible.",
+          "Optional subtle border or shadow only."
+        ]
+      },
+      "profile_card": {
+        "description": "Merchant, creator, or store profile cards with avatar, name, trust signal, and CTA.",
+        "must_have": [
+          "Circular avatar",
+          "Primary name line",
+          "Small secondary trust or performance copy",
+          "Contrasting CTA button"
+        ],
+        "tone": "Friendly, credible, slightly boutique."
+      },
+      "product_showcase_card": {
+        "description": "Retail card mixing identity, thumbnails, pricing, and a CTA.",
+        "rules": [
+          "Use small rounded product images in a row.",
+          "Keep pricing visible but lightweight.",
+          "Use a bright CTA near the card bottom.",
+          "Avoid dense descriptive text."
+        ]
+      },
+      "chart_card": {
+        "description": "Analytics card containing a donut or circular visualization with labels and summary actions.",
+        "rules": [
+          "Charts should feel graphic and decorative as well as informative.",
+          "Place the chart prominently in the upper half of the card.",
+          "Keep legends minimal and airy.",
+          "Use rounded chart segments with pastel colors."
+        ]
+      },
+      "stat_card": {
+        "description": "Compact numeric summary card for key metrics like products sold or orders placed.",
+        "rules": [
+          "Prominent large number first.",
+          "Short descriptive label second.",
+          "Tiny directional delta at the bottom.",
+          "No extra chrome."
+        ]
+      },
+      "modal_card": {
+        "description": "Success, confirmation, or checkout state displayed as a centered card.",
+        "rules": [
+          "Generous whitespace and strong vertical rhythm.",
+          "Circular success icon or illustration at top.",
+          "Short title, one line of supporting copy, then actions.",
+          "Primary and secondary actions stacked vertically."
+        ]
+      },
+      "promo_card": {
+        "description": "High-attention banner card for offers, upgrades, or assistant prompts.",
+        "rules": [
+          "Use a colored fill rather than white when higher emphasis is needed.",
+          "Orange and purple are preferred for energetic highlight cards.",
+          "Keep copy short and urgent.",
+          "Action control should be integrated into the banner shape."
+        ]
+      },
+      "list_card": {
+        "description": "Structured list card for notifications, tasks, or feed items.",
+        "rules": [
+          "Use small repeated rows with generous left-right padding.",
+          "Keep metadata tiny and right-aligned.",
+          "Use subtle separators or spacing instead of heavy lines.",
+          "Use a bottom action row with one subdued and one bright action."
+        ]
+      }
+    },
+    "buttons": {
+      "primary_button": {
+        "background": "#FF6A00",
+        "text_color": "#FFFFFF",
+        "shape": "pill",
+        "rules": [
+          "Reserved for the most important action in a card or flow.",
+          "Should feel soft, full, and tactile.",
+          "Can include trailing arrow when momentum is desired."
+        ]
+      },
+      "secondary_button": {
+        "background": "#FFFFFF",
+        "text_color": "#111111",
+        "border": "1px solid #ECE7E2",
+        "shape": "pill",
+        "rules": [
+          "Use for supportive actions next to or below a primary CTA.",
+          "Keep it calm and clean."
+        ]
+      },
+      "tertiary_text_button": {
+        "background": "transparent or subtle tint",
+        "text_color": "#111111",
+        "rules": [
+          "Use sparingly for low-emphasis actions like 'Mark all as read'.",
+          "Pair with very light iconography if needed."
+        ]
+      },
+      "icon_button": {
+        "shape": "circle",
+        "preferred_backgrounds": [
+          "#111111",
+          "#FFFFFF",
+          "#F6F3F0"
+        ],
+        "rules": [
+          "Circular icon buttons are a strong motif in the system.",
+          "Black circular buttons communicate a high-confidence action.",
+          "Keep icon size small and centered."
+        ]
+      }
+    },
+    "chips_and_badges": {
+      "status_chip": {
+        "description": "Tiny badges for labels, plan indicators, or content counts.",
+        "rules": [
+          "Rounded pill shape.",
+          "Use pastel tint or near-white fill.",
+          "Small text only.",
+          "Avoid loud borders."
+        ]
+      },
+      "legend_chip": {
+        "description": "Tiny color-and-label units used in charts.",
+        "rules": [
+          "Use dot plus label pattern.",
+          "Keep the color soft, not neon.",
+          "Use horizontal wrapping when needed."
+        ]
+      }
+    },
+    "list_patterns": {
+      "accordion_row": {
+        "description": "Single-line expandable row with icon, label, and chevron.",
+        "rules": [
+          "White rounded row.",
+          "Compact height.",
+          "Soft border or shadow.",
+          "Chevron should feel lightweight."
+        ]
+      },
+      "notification_row": {
+        "description": "Feed-style row with sender, action, timestamp, and optional highlight.",
+        "rules": [
+          "Keep the avatar or marker small.",
+          "Use semibold selectively for names or keywords.",
+          "Time should be tiny and muted.",
+          "Unread markers can use orange dots or tiny labels."
+        ]
+      },
+      "metric_delta_row": {
+        "description": "A tiny trend indicator line under a stat.",
+        "rules": [
+          "Use small arrow or caret icon.",
+          "Green for positive, red for negative.",
+          "Text should stay under 12px."
+        ]
+      }
+    },
+    "forms_and_inputs": {
+      "text_input": {
+        "description": "Not shown directly in the reference, but should inherit the same calm rounded language.",
+        "rules": [
+          "White field with soft border and 14px to 16px radius.",
+          "Compact height, roughly aligned with secondary buttons.",
+          "Use dark text and warm gray placeholder copy.",
+          "Focus state can use a soft orange glow or orange border."
+        ]
+      },
+      "select_and_dropdown": {
+        "rules": [
+          "Treat like a rounded field or button hybrid.",
+          "Use trailing chevron.",
+          "Keep menus airy, card-like, and lightly elevated."
+        ]
+      },
+      "checkbox_radio_switch": {
+        "rules": [
+          "Use rounded geometry instead of sharp squares.",
+          "Selected state can use orange fill or orange check.",
+          "Unselected states should stay quiet and neutral."
+        ]
+      }
+    },
+    "navigation": {
+      "tab_or_filter_bar": {
+        "description": "If introduced, tabs should feel like pill chips rather than rigid segmented controls.",
+        "rules": [
+          "Active tab can use white or orange fill depending on emphasis.",
+          "Inactive tabs should remain muted and soft.",
+          "Keep the control compact and rounded."
+        ]
+      },
+      "side_or_top_navigation": {
+        "description": "Not explicit in the screenshot. If needed, keep navigation visually recessive so cards remain the hero.",
+        "rules": [
+          "Use minimal chrome.",
+          "Avoid dark persistent panels.",
+          "Surface navigation items as soft pills or rounded rows."
+        ]
+      }
+    },
+    "data_visualization": {
+      "donut_chart": {
+        "description": "The signature chart style in the reference.",
+        "rules": [
+          "Use thick rounded arcs.",
+          "Keep the center open for a key metric or label.",
+          "Use 3 to 5 segments max.",
+          "Prioritize aesthetic clarity over granular complexity."
+        ]
+      },
+      "legend": {
+        "rules": [
+          "Simple dot marker plus label and maybe percentage.",
+          "Enough white space so the legend never feels technical.",
+          "Use tiny typography."
+        ]
+      }
+    },
+    "feedback_and_states": {
+      "success_state": {
+        "description": "Confirmation module with reassuring icon and strong CTA.",
+        "rules": [
+          "Use mint or teal for the success icon background.",
+          "Keep the headline bold and short.",
+          "Do not over-explain success states."
+        ]
+      },
+      "empty_state": {
+        "rules": [
+          "Use a minimal illustration or icon in a tinted circle.",
+          "Short supportive copy.",
+          "One clear action."
+        ]
+      },
+      "toast_or_inline_alert": {
+        "rules": [
+          "Small rounded container.",
+          "Use warm neutrals or soft tints.",
+          "Reserve orange for actionable urgency, not every alert."
+        ]
+      }
+    }
+  },
+  "content_guidelines": {
+    "voice": "Short, direct, friendly, and product-positive.",
+    "copy_rules": [
+      "Keep headings concise.",
+      "Use lightweight benefit-driven copy in banners and upgrades.",
+      "Use plain language for actions like 'Explore', 'Store', 'Go to cart', and 'View all'.",
+      "Avoid long paragraphs inside cards.",
+      "Use tiny helper copy only where it reinforces trust, status, or context."
+    ]
+  },
+  "dos_and_donts": {
+    "do": [
+      "Do use high radius cards, pill CTAs, and generous white surfaces.",
+      "Do create rhythmic contrast between plain white cards and a few saturated highlight cards.",
+      "Do keep chart colors soft and stylish.",
+      "Do mix commerce, stats, and assistant interactions within a shared visual language.",
+      "Do preserve a mobile-app sensibility even on large canvases."
+    ],
+    "dont": [
+      "Do not use cold blue-gray enterprise palettes as the default.",
+      "Do not overuse orange across every component.",
+      "Do not introduce sharp corners, heavy tables, or dense admin-dashboard patterns.",
+      "Do not use long-form copy or large blocks of text.",
+      "Do not rely on dark mode aesthetics to create contrast in this system."
+    ]
+  },
+  "implementation_hints_for_ai": {
+    "component_defaults": {
+      "card_radius": "20px to 24px",
+      "card_padding": "16px to 24px",
+      "page_gap": "16px",
+      "primary_cta_radius": "999px",
+      "default_text_color": "#111111",
+      "default_surface": "#FFFFFF",
+      "default_page_background": "#B8A79E"
+    },
+    "preferred_combinations": [
+      "White card + black text + orange CTA",
+      "White card + chart in pink/orange/mint",
+      "Purple promo card + tiny circular icon + white text",
+      "Peach or cream upgrade strip + small badge + short line of copy",
+      "Profile row + avatar + trust copy + compact pill button"
+    ],
+    "prompting_notes": [
+      "When generating UI, ask for a warm taupe canvas with a modular grid of rounded white cards.",
+      "Ask for premium marketplace dashboard styling rather than generic SaaS styling.",
+      "Request bright orange primary actions, soft pastel data accents, and compact editorial spacing.",
+      "Specify rounded mobile-native geometry and boutique-commerce polish."
+    ]
+  }
+}

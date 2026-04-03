@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@theme {
+  /* Typography */
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Canvas & surfaces */
+  --color-canvas:        #B8A79E;
+  --color-surface:       #FFFFFF;
+  --color-cream:         #FFF6EA;
+  --color-blush:         #F9E2E9;
+  --color-lavender:      #EEE8FF;
+  --color-mint:          #E8EFE6;
+  --color-sage:          #D8E6DE;
+  --color-peach:         #FFD891;
+
+  /* Ink / text */
+  --color-ink:           #111111;
+  --color-ink-soft:      #2A2A2A;
+  --color-secondary:     #666666;
+  --color-muted:         #8B8B8B;
+  --color-line:          #ECE7E2;
+
+  /* Brand accents */
+  --color-orange:        #FF6A00;
+  --color-orange-deep:   #F35D00;
+  --color-teal:          #6BB8B1;
+  --color-pink:          #F7A8BD;
+  --color-purple:        #6F42F5;
+  --color-green:         #60C488;
+  --color-red:           #E36A6A;
+
+  /* Shadows */
+  --shadow-card:         0 8px 24px rgba(17, 17, 17, 0.06);
+  --shadow-float:        0 12px 30px rgba(17, 17, 17, 0.08);
+  --shadow-orange:       0 6px 14px rgba(255, 106, 0, 0.20);
+
+  /* Radii */
+  --radius-card:         20px;
+  --radius-card-lg:      24px;
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
